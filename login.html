@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Login</title>
+    <link rel="stylesheet" href="login.css"> 
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="login-container">
+        <h2>Library Login</h2>
+        <form class="login-form" action="index.html" method="GET">
+            <div class="input-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" placeholder="Enter your username" required>
+            </div>
+            <div class="input-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Enter your password" required>
+            </div>
+            <a href="index.html"><button type="submit" class="login-submit-btn">Login</button></a>
+            <p class="forgot-password">
+                <a href="#">Forgot Password?</a>
+            </p>
+        </form>
+    </div>
+</body>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+    const loginForm = document.querySelector('.login-form');
+
+    loginForm.addEventListener('submit', function(e) {
+
+        const usernameValue = document.getElementById('username').value;
+
+        const d = new Date();
+        d.setTime(d.getTime() + (7 * 24 * 60 * 60 * 1000));
+        const expires = "expires=" + d.toUTCString();
+
+        document.cookie = "libraryUser=" + encodeURIComponent(usernameValue) + ";" + expires + ";path=/";
+
+        console.log("Cookie saved for user: " + usernameValue);
+    });
+});
+</script>
+</html>

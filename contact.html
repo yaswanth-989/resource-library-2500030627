@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - E-Library</title>
+    <link rel="stylesheet" href="contact.css">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="menu">
+            <nav><a href="index.html"><i class="fa-solid fa-house"></i> Home</a></nav>
+            <nav><a href="books.html"><i class="fa-solid fa-book"></i> Books </a></nav>
+            <nav><a href="info.html"><i class="fa-solid fa-info-circle"></i> Info </a></nav>
+            <nav><a href="contact.html"><i class="fa-solid fa-phone"></i> Contact </a></nav>
+            <nav><a href="settings.html"><i class="fa-solid fa-cog"></i> Settings </a></nav>
+            <nav class="login-button" id="auth-nav"><a href="login.html">Login/Sign Up</a></nav>
+        </div>
+        <h1>CONTACT US</h1>
+        <p>Have questions or book requests? Reach out to us!</p>
+    </header>
+
+    <main class="contact-container">
+        <div class="contact-grid">
+            <div class="segments contact-info-card">
+                <div class="book-info">
+                    <label>GET IN TOUCH</label>
+                    <div class="info-detail">
+                        <i class="fa-solid fa-envelope"></i>
+                        <p>pathitejesh@gmail.com</p>
+                    </div>
+                    <div class="info-detail">
+                        <i class="fa-solid fa-phone"></i>
+                        <p>+91 8501952417</p>
+                    </div>
+                    <div class="info-detail">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <p>Digital Library HQ, Earth</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form-container">
+                <form class="contact-form">
+                    <input type="text" placeholder="Your Name" required>
+                    <input type="email" placeholder="Your Email" required>
+                    <textarea placeholder="Your Message or Book Request..." rows="5" required></textarea>
+                    <button type="submit">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer>&copy; 2025 All rights reserved.</footer>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+    function getCookie(name) {
+        let nameEQ = name + "=";
+        let ca = document.cookie.split(';');
+        for (let i = 0; i < ca.length; i++) {
+            let c = ca[i].trim();
+            if (c.indexOf(nameEQ) == 0) return decodeURIComponent(c.substring(nameEQ.length, c.length));
+        }
+        return null;
+    }
+
+    const user = getCookie("libraryUser");
+    const loginBtnContainer = document.querySelector('.login-button');
+    
+    const isSettingsPage = window.location.pathname.includes("settings.html");
+
+    if (user && user !== "null" && user.trim() !== "") {
+        if (loginBtnContainer) {
+            if (isSettingsPage) {
+                loginBtnContainer.style.display = "none";
+            }else{
+                loginBtnContainer.style.border = "none";
+                loginBtnContainer.innerHTML = `
+                    <a href="settings.html" style="text-decoration: none;">
+                        <div class="user-dp">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+                    </a>`;
+                 }
+            }   
+        }
+    });
+</script>
+</body>
+</html>

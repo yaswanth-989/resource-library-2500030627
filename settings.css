@@ -1,0 +1,59 @@
+.settings-container {
+    display: flex;
+    justify-content: center;
+    padding: 50px 20px;
+}
+
+.settings-card {
+    max-width: 500px;
+    width: 100%;
+    padding: 40px !important;
+}
+
+.user-profile-large {
+    color: #3f2206;
+    margin-bottom: 20px;
+}
+
+.user-details h2 {
+    color: #3f2206;
+    margin: 10px 0;
+    font-family: 'Merriweather', serif;
+}
+
+.user-details p {
+    color: #5a3a1a;
+    margin-bottom: 30px;
+}
+
+.settings-options {
+    width: 100%;
+    border-top: 1px solid rgba(63, 34, 6, 0.2);
+    padding-top: 20px;
+    margin-bottom: 30px;
+}
+
+.option-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    color: #3f2206;
+    font-weight: 600;
+}
+
+.logout-button-red {
+    background: #a32a2a;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.logout-button-red:hover {
+    background: #7a1f1f;
+    transform: scale(1.05);
+}

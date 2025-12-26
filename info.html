@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - E-Library</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="info.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="menu">
+            <nav><a href="index.html"><i class="fa-solid fa-house"></i> Home</a></nav>
+            <nav><a href="books.html"><i class="fa-solid fa-book"></i> Books </a></nav>
+            <nav><a href="info.html"><i class="fa-solid fa-info-circle"></i> Info </a></nav>
+            <nav><a href="contact.html"><i class="fa-solid fa-phone"></i> Contact </a></nav>
+            <nav><a href="settings.html"><i class="fa-solid fa-cog"></i> Settings </a></nav>
+            <nav class="login-button" id="auth-nav"><a href="login.html">Login/Sign Up</a></nav>
+        </div>
+        <h1>ABOUT OUR LIBRARY</h1>
+        <p>Providing free access to knowledge for everyone</p>
+    </header>
+
+    <main class="info-container">
+        <section class="about-hero">
+            <h2>Our Mission</h2>
+            <p>Our E-Library was founded in 2025 with a simple goal: to make educational resources accessible to students and enthusiasts worldwide.
+            </p>
+            <p>We believe that distance or financial status should never be a barrier to high-quality books</p>
+        </section>
+
+        <div class="subs">
+            <div class="segments">
+                <i class="fa-solid fa-bolt fa-3x" style="color:#3f2206; margin-bottom:15px;"></i>
+                <div class="book-info">
+                    <label>FAST ACCESS</label>
+                    <p>Instant PDF viewing without annoying wait times or redirects.</p>
+                </div>
+            </div>
+
+            <div class="segments">
+                <i class="fa-solid fa-infinity fa-3x" style="color:#3f2206; margin-bottom:15px;"></i>
+                <div class="book-info">
+                    <label>ALWAYS FREE</label>
+                    <p>Our collection is open-source and free to use for educational purposes.</p>
+                </div>
+            </div>
+
+            <div class="segments">
+                <i class="fa-solid fa-shield-halved fa-3x" style="color:#3f2206; margin-bottom:15px;"></i>
+                <div class="book-info">
+                    <label>SECURE</label>
+                    <p>We respect your privacy. Your reading habits are never tracked or sold.</p>
+                </div>
+            </div>
+        </div>
+
+        <section class="faq-section">
+                <h3>Frequently Asked Questions</h3>
+                
+                <div class="faq-item">
+                    <h4>How do I download books?</h4>
+                    <p>Simply click on the book cover on the home page, and it will open the PDF in a new tab for reading or saving.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4>Can I request a book?</h4>
+                    <p>Yes! Visit our Contact page and send us the title and author of the book you're looking for.</p>
+                </div>
+            </section>
+        </main>
+    <footer>&copy; 2025 All rights reserved.</footer>
+</body>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    function getCookie(name) {
+        let nameEQ = name + "=";
+        let ca = document.cookie.split(';');
+        for (let i = 0; i < ca.length; i++) {
+            let c = ca[i].trim();
+            if (c.indexOf(nameEQ) == 0) return decodeURIComponent(c.substring(nameEQ.length, c.length));
+        }
+        return null;
+    }
+
+    const user = getCookie("libraryUser");
+    const loginBtnContainer = document.querySelector('.login-button');
+
+    const isSettingsPage = window.location.pathname.includes("settings.html");
+
+    if (user && user !== "null" && user.trim() !== "") {
+        if (loginBtnContainer) {
+
+            if (isSettingsPage) {
+                loginBtnContainer.style.display = "none";
+            } else {
+
+                loginBtnContainer.style.border = "none";
+                loginBtnContainer.innerHTML = `
+                    <a href="settings.html" style="text-decoration: none;">
+                        <div class="user-dp">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+                    </a>`;
+            }
+        }
+    }
+});
+</script>
+</html>

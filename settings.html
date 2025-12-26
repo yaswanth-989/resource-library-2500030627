@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - E-Library</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="settings.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="menu">
+            <nav><a href="index.html"><i class="fa-solid fa-house"></i> Home</a></nav>
+            <nav><a href="books.html"><i class="fa-solid fa-book"></i> Books </a></nav>
+            <nav><a href="info.html"><i class="fa-solid fa-info-circle"></i> Info </a></nav>
+            <nav><a href="contact.html"><i class="fa-solid fa-phone"></i> Contact </a></nav>
+            <nav><a href="settings.html"><i class="fa-solid fa-cog"></i> Settings </a></nav>
+        </div>
+        <h1>USER SETTINGS</h1>
+    </header>
+
+    <main class="settings-container">
+        <div class="segments settings-card">
+            <div class="user-profile-large">
+                <i class="fa-solid fa-user-circle fa-5x"></i>
+            </div>
+            
+            <div class="user-details">
+                <h2 id="display-username">Guest User</h2>
+                <p id="user-status">You are not logged in.</p>
+            </div>
+
+            <div class="settings-options">
+                <div class="option-item">
+                    <label>Dark Mode</label>
+                    <input type="checkbox" checked disabled>
+                </div>
+                <div class="option-item">
+                    <label>Email Notifications</label>
+                    <input type="checkbox">
+                </div>
+            </div>
+
+            <button id="logout-btn" class="logout-button-red">Logout</button>
+        </div>
+    </main>
+    <footer>&copy; 2025 All rights reserved.</footer>
+</body>
+    <script>
+       document.addEventListener('DOMContentLoaded', () => {
+    function getCookie(name) {
+        let nameEQ = name + "=";
+        let ca = document.cookie.split(';');
+        for (let i = 0; i < ca.length; i++) {
+            let c = ca[i].trim();
+            if (c.indexOf(nameEQ) == 0) return decodeURIComponent(c.substring(nameEQ.length, c.length));
+        }
+        return null;
+    }
+
+    const username = getCookie("libraryUser");
+    const displayField = document.getElementById('display-username');
+    const statusField = document.getElementById('user-status');
+    const logoutBtn = document.getElementById('logout-btn');
+
+    if (username && username !== "null" && username.trim() !== "") {
+        displayField.innerText = username.toUpperCase();
+        statusField.innerText = "Active Member";
+        statusField.style.color = "#1a5a1a";
+        logoutBtn.style.display = "inline-block";
+    } else {
+        displayField.innerText = "GUEST USER";
+        statusField.innerText = "You are not logged in.";
+        logoutBtn.style.display = "none";
+    }
+
+    logoutBtn.addEventListener('click', () => {
+        document.cookie = "libraryUser=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+        localStorage.clear();
+        window.location.href = "index.html";
+    });
+});
+</script>
